@@ -1,3 +1,9 @@
+import { Token } from "@angular/compiler";
+
 export const environment = {
-  production: true
+  production: true,
+  Token:'',
+  nome:'',
+  id:0,
+  foto:''
 };
