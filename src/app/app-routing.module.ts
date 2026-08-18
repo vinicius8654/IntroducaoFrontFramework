@@ -3,12 +3,14 @@ import { RouterModule, Routes } from '@angular/router';
 import { EntrarComponent } from './entrar/entrar.component';
 import { CadastrarComponent } from './cadastrar/cadastrar.component';
 import { InicioComponent } from './inicio/inicio.component';
+import { TemaComponent } from './tema/tema.component';
 
 const routes: Routes = [
 {path:'entrar', component:EntrarComponent},
 {path: 'cadastrar', component:CadastrarComponent},
 {path: '', redirectTo:'entrar',pathMatch:'full'},
-{path: 'inicio', component:InicioComponent}
+{path: 'inicio', component:InicioComponent},
+{path: 'tema', component:TemaComponent}
 ];
 
 @NgModule({
