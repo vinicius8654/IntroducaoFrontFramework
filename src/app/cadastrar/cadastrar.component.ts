@@ -14,35 +14,36 @@ export class CadastrarComponent implements OnInit {
   confirmarSenha: string
   tipoUsuario:string
 
-
   constructor(
     private authService: AuthService,
     private router: Router
+  ) { }
 
-  ) {}
-
-  ngOnInit(): void {
+  ngOnInit(){
     window.scroll(0,0)
   }
+
   confirmSenha(event:any){
     this.confirmarSenha=event.target.value
   }
+
   tipoUser(event: any){
     this.tipoUsuario=event.target.value
   }
+
   cadastrar(){
     if(this.user.nome.length<3){
-      alert('Preencha o campo com pelo menos 3 caracteres')
+      alert('Preencha o campo nome com pelo menos 3 caracteres')
     }
     if(this.user.usuario.length<3){
-      alert('Preencha o campo usuario com pleo menos 3 caracteres')
+      alert('Preencha o campo usuario com pelo menos 3 caracteres')
     }
     this.user.tipo = this.tipoUsuario
     if(this.user.senha.length<5){
-      alert('preencha com pelo menos 5 caracteres')
+      alert('preencha o campo senha com pelo menos 5 caracteres')
     }
     else if(this.user.senha != this.confirmarSenha){
-      alert('As senhas estão incompátiveis')
+      alert('As senhas são incompativeis')
     }
     else{
       this.authService.cadastrar(this.user).subscribe((resp:User)=>{

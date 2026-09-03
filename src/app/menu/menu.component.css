@@ -1,10 +1,14 @@
 .fs-16{
-    font-size: 16pt;
+    font-size:16pt;
 }
-
 a{
     cursor: pointer;
 }
 .texto{
-    color:chartreuse;
+    color: chartreuse;
+}
+
+.foto{
+    width: 50px;
+    height: 50px;
 }

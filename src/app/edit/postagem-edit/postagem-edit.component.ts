@@ -4,7 +4,7 @@ import { Postagem } from 'src/app/model/Postagem';
 import { Tema } from 'src/app/model/Tema';
 import { PostagemService } from 'src/app/service/postagem.service';
 import { TemaService } from 'src/app/service/tema.service';
-import { environment } from 'src/environments/environment.prod';
+import { environment } from '../../../environments/environment.prod';
 
 @Component({
   selector: 'app-postagem-edit',
@@ -12,23 +12,21 @@ import { environment } from 'src/environments/environment.prod';
   styleUrls: ['./postagem-edit.component.css']
 })
 export class PostagemEditComponent implements OnInit {
+
   postagem: Postagem = new Postagem()
   tema: Tema = new Tema()
   listaTemas: Tema[]
   idTema: number
-
   constructor(
     private router: Router,
     private route: ActivatedRoute,
     private postagemService: PostagemService,
     private temaService: TemaService
-
-
   ) { }
 
   ngOnInit(){
     window.scroll(0,0)
-    if(environment.Token==''){
+    if(environment.Token == ''){
       this.router.navigate(['/entrar'])
     }
     let id = this.route.snapshot.params['id']
@@ -41,8 +39,8 @@ export class PostagemEditComponent implements OnInit {
     })
   }
   findByIdTema(){
-    this.temaService.getByIdTema(this.idTema).subscribe((resp: Tema)=>{
-      this.tema=resp
+    this.temaService.getByIdTema(this.idTema).subscribe((resp: Tema) => {
+      this.tema = resp
     })
   }
   findAllTemas(){
@@ -55,7 +53,7 @@ export class PostagemEditComponent implements OnInit {
     this.postagem.tema= this.tema
     this.postagemService.putPostagem(this.postagem).subscribe((resp: Postagem)=>{
       this.postagem=resp
-      alert('Postagem atualizada com sucesso!')
+      alert('Postagem atualizada com sucesso!!!')
       this.router.navigate(['/inicio'])
     })
   }

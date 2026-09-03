@@ -9,26 +9,30 @@ import { Tema } from '../model/Tema';
 })
 export class TemaService {
 
-  constructor(
-    private http: HttpClient
-  ) { }
+constructor(private http: HttpClient) { }
 
-  token={
+  token = {
     headers: new HttpHeaders().set('Authorization', environment.Token)
   }
+
   getAllTema(): Observable<Tema[]>{
     return this.http.get<Tema[]>('http://localhost:8080/tema', this.token)
   }
+
   postTema(tema: Tema): Observable<Tema>{
     return this.http.post<Tema>('http://localhost:8080/tema', tema, this.token)
   }
-  getByIdTema(id: number): Observable<Tema>{
-    return this.http.get<Tema>(`http://localhost:8080/tema/${id}`, this.token)
+
+  getByIdTema(id:number): Observable<Tema>{
+    return this.http.get<Tema>(`http://localhost:8080/tema/${id}`,this.token)
   }
-  deleteTema(id: number): Observable<Tema>{
-    return this.http.delete<Tema>(`http://localhost:8080/tema/${id}`, this.token)
+
+  deleteTema(id:number): Observable<Tema>{
+    return this.http.delete<Tema>(`http://localhost:8080/tema/${id}`,this.token)
   }
-  putTema(tema: Tema): Observable<Tema>{
+
+  putTema(tema:Tema): Observable<Tema>{
     return this.http.put<Tema>('http://localhost:8080/tema',tema,this.token)
   }
+
 }

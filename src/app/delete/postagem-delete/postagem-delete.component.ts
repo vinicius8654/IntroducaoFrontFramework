@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { AppRoutingModule } from "src/app/app-routing.module";
 import { Postagem } from 'src/app/model/Postagem';
 import { PostagemService } from 'src/app/service/postagem.service';
 import { environment } from 'src/environments/environment.prod';
@@ -10,6 +11,7 @@ import { environment } from 'src/environments/environment.prod';
   styleUrls: ['./postagem-delete.component.css']
 })
 export class PostagemDeleteComponent implements OnInit {
+
   postagem: Postagem = new Postagem()
   idPost: number
 
@@ -17,12 +19,11 @@ export class PostagemDeleteComponent implements OnInit {
     private router: Router,
     private route: ActivatedRoute,
     private postagemService: PostagemService
-
   ) { }
 
-  ngOnInit(): void {
+  ngOnInit(){
     window.scroll(0,0)
-    if(environment.Token == ''){
+    if(environment.Token ==''){
       this.router.navigate(['/entrar'])
     }
 
@@ -31,13 +32,14 @@ export class PostagemDeleteComponent implements OnInit {
   }
   findByIdPostagem(id: number){
     this.postagemService.getByIdPostagem(id).subscribe((resp: Postagem)=>{
-      this.postagem = resp
+      this.postagem = resp      
     })
   }
+
   apagar(){
-this.postagemService.deletePostagem(this.idPost).subscribe(()=>{
-  alert('Postagem apagado com sucesso!')
-  this.router.navigate(['/inicio'])
-})
+    this.postagemService.deletePostagem(this.idPost).subscribe(()=>{
+      alert('Postagem apagada com sucesso!')
+      this.router.navigate(['/inicio'])
+    })
   }
 }

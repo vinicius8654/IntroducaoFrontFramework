@@ -2,7 +2,7 @@ ul.social-network{
     list-style: 0;
     padding: 0;
 }
-ul.social-network li {
+ul.social-network li{
     display: inline;
     margin: 0;
     padding: 5px;
@@ -19,5 +19,5 @@ ul.social-network li {
     color: #c13584;
 }
 .fa-linkedin-square:hover{
-    color: #0072b1;
+    color:#0072b1;
 }

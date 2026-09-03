@@ -1,7 +1,7 @@
-#img-bg {
-background-image: url('https://ferrari.scene7.com/is/image/ferrari/land_SF-26_Cover-Art_11_Budapest_9_Website?fmt=avif-alpha&wid=1920&fit=constrain');
-min-height:570px;
-background-position: center;
-background-repeat: no-repeat;
-background-size: cover;
+#img-bg{
+    background-image: url('https://i.imgur.com/w3d95jN.jpg');
+    min-height: 800px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
 }

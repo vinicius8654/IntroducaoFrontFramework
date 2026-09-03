@@ -1,9 +1,12 @@
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "cli": {
+    "analytics": "c6cfe0e2-3514-4b93-96d0-ceaacc7b7f0e"
+  },
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "BlogPessoalll": {
+    "blogPessoal": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:application": {
@@ -17,7 +20,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "outputPath": "dist/BlogPessoalll",
+            "outputPath": "dist/blogPessoal",
             "index": "src/index.html",
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
@@ -32,9 +35,9 @@
               "./node_modules/bootstrap/dist/css/bootstrap.min.css"
             ],
             "scripts": [
-            "./node_modules/jquery/dist/jquery.js",
-            "./node_modules/popper.js/dist/umd/popper.min.js",
-            "./node_modules/bootstrap/dist/js/bootstrap.js"
+              "./node_modules/jquery/dist/jquery.js",
+              "./node_modules/popper.js/dist/umd/popper.min.js",
+              "./node_modules/bootstrap/dist/js/bootstrap.js"
             ]
           },
           "configurations": {
@@ -70,18 +73,18 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "BlogPessoalll:build"
+            "browserTarget": "blogPessoal:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "BlogPessoalll:build:production"
+              "browserTarget": "blogPessoal:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "BlogPessoalll:build"
+            "browserTarget": "blogPessoal:build"
           }
         },
         "test": {
@@ -118,16 +121,16 @@
           "builder": "@angular-devkit/build-angular:protractor",
           "options": {
             "protractorConfig": "e2e/protractor.conf.js",
-            "devServerTarget": "BlogPessoalll:serve"
+            "devServerTarget": "blogPessoal:serve"
           },
           "configurations": {
             "production": {
-              "devServerTarget": "BlogPessoalll:serve:production"
+              "devServerTarget": "blogPessoal:serve:production"
             }
           }
         }
       }
     }
   },
-  "defaultProject": "BlogPessoalll"
+  "defaultProject": "blogPessoal"
 }

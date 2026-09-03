@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
 import { UserLogin } from '../model/UserLogin';
+import { Observable } from 'rxjs';
 import { User } from '../model/User';
-import { environment } from 'src/environments/environment.prod';
+import { environment } from '../../environments/environment.prod';
 
 @Injectable({
   providedIn: 'root'
@@ -12,23 +12,22 @@ export class AuthService {
 
   constructor(
     private http:HttpClient
-
   ) { }
   entrar(userLogin:UserLogin):Observable<UserLogin>{
-    return this.http.post<UserLogin>('http://localhost:8080/usuario/logar', userLogin)
+    return this.http.post<UserLogin>('http://localhost:8080/usuario/logar',userLogin)
   }
   cadastrar(user:User):Observable<User>{
-  return this.http.post<User>('http://localhost:8080/usuario/cadastrar', user)
-}
-  getByIdUser(id: number): Observable<User>{
-  return this.http.get<User>(`http://localhost:8080/usuario/${id}` )
+  return this.http.post<User>('http://localhost:8080/usuario/cadastrar',user)
+  }
+  getByIdUser(id:number):Observable<User>{
+    return this.http.get<User>(`http://localhost:8080/usuario/${id}`)
+  }
+  logado(){
+    let ok:boolean=false
+    if(environment.Token != ''){
+      ok=true
+    }
+    return ok
+  }
 }
 
-logado(){
-  let ok:boolean=false
-  if(environment.Token != ''){
-    ok=true
-  }
-  return ok
-}
-}
